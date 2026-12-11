@@ -66,6 +66,7 @@ WHERE id IN (SELECT cliente_id FROM veiculo)
     JOIN servico_executado se ON se.ordem_id = o.id
     JOIN servico s ON s.id = se.servico_id
     WHERE s.nome = 'Alinhamento e balanceamento'
+      AND o.status = 'CONCLUIDA'
 )
 ORDER BY nome;
 
