@@ -188,6 +188,4 @@ INSERT INTO servico_executado (ordem_id, servico_id, valor_cobrado) VALUES
 (21, 2, 90.00),
 (22, 9, 110.00),
 (23, 6, 100.00),
-(24, 2, 90.00),
-(25, 3, 120.00),
-(26, 10, 80.00);
+(24, 2, 90.00);
