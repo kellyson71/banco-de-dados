@@ -27,6 +27,7 @@ ORDER BY o.id, p.nome;
 SELECT m.nome AS mecanico, COUNT(o.id) AS ordens
 FROM mecanico m
 LEFT JOIN ordem_servico o ON o.mecanico_id = m.id
+    AND o.status IN ('ABERTA', 'EM ANDAMENTO')
 GROUP BY m.id, m.nome
 ORDER BY ordens DESC, m.nome;
 
@@ -80,5 +81,5 @@ SELECT o.id AS ordem, v.placa,
      WHERE se.ordem_id = o.id) AS total_servicos
 FROM ordem_servico o
 JOIN veiculo v ON v.id = o.veiculo_id
-WHERE o.status = 'CONCLUIDA' AND o.data_abertura >= '2026-09-01'
-ORDER BY o.data_abertura;
+WHERE o.status = 'CONCLUIDA' AND o.data_conclusao >= '2026-09-01'
+ORDER BY o.data_conclusao;
